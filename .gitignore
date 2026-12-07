@@ -19,6 +19,7 @@ datasets/
 papers/
 *.ckpt
 *.pt
+!results/evidence/PatchCore_bottle_cpu.pt
 *.pth
 *.safetensors
 *.bin

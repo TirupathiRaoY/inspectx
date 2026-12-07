@@ -1,0 +1,75 @@
+{
+  "model": "PatchCore",
+  "checkpoint": "results/evidence/PatchCore_bottle_cpu.pt",
+  "device": "cpu",
+  "python_version": "3.14.3",
+  "pytorch_version": "2.15.0+cpu",
+  "image_size": 256,
+  "coreset_ratio": 0.1,
+  "num_neighbors": 9,
+  "seed": 42,
+  "train_files": [
+    "datasets/MVTec/bottle/train/good/000.png",
+    "datasets/MVTec/bottle/train/good/001.png",
+    "datasets/MVTec/bottle/train/good/002.png",
+    "datasets/MVTec/bottle/train/good/003.png",
+    "datasets/MVTec/bottle/train/good/004.png",
+    "datasets/MVTec/bottle/train/good/005.png",
+    "datasets/MVTec/bottle/train/good/006.png",
+    "datasets/MVTec/bottle/train/good/007.png",
+    "datasets/MVTec/bottle/train/good/008.png",
+    "datasets/MVTec/bottle/train/good/009.png",
+    "datasets/MVTec/bottle/train/good/010.png",
+    "datasets/MVTec/bottle/train/good/011.png",
+    "datasets/MVTec/bottle/train/good/012.png",
+    "datasets/MVTec/bottle/train/good/013.png",
+    "datasets/MVTec/bottle/train/good/014.png",
+    "datasets/MVTec/bottle/train/good/015.png",
+    "datasets/MVTec/bottle/train/good/016.png",
+    "datasets/MVTec/bottle/train/good/017.png",
+    "datasets/MVTec/bottle/train/good/018.png",
+    "datasets/MVTec/bottle/train/good/019.png"
+  ],
+  "holdout_files": [
+    "datasets/MVTec/bottle/train/good/020.png",
+    "datasets/MVTec/bottle/train/good/021.png",
+    "datasets/MVTec/bottle/train/good/022.png",
+    "datasets/MVTec/bottle/train/good/023.png",
+    "datasets/MVTec/bottle/train/good/024.png"
+  ],
+  "calibration": {
+    "p50": 22.795001983642578,
+    "p95": 25.42548599243164,
+    "p99": 25.42844436645508,
+    "scale": 2.6334423828125004
+  },
+  "results": {
+    "good": {
+      "input": "datasets/MVTec/bottle/test/good/000.png",
+      "comparison": "evidence/patchcore_bottle_good.png",
+      "raw_anomaly_score": 22.097946166992188,
+      "normalized_score": 0.22016694260014105,
+      "threshold": 0.5,
+      "decision": "PASS",
+      "inference_ms": 2304.6156000018527,
+      "bounding_boxes": []
+    },
+    "defective": {
+      "input": "datasets/MVTec/bottle/test/broken_large/000.png",
+      "comparison": "evidence/patchcore_bottle_defective.png",
+      "raw_anomaly_score": 47.842445373535156,
+      "normalized_score": 0.9997988570386884,
+      "threshold": 0.5,
+      "decision": "FAIL",
+      "inference_ms": 507.37800000206335,
+      "bounding_boxes": [
+        [
+          306,
+          222,
+          507,
+          624
+        ]
+      ]
+    }
+  }
+}

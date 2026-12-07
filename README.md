@@ -125,3 +125,56 @@ Full-dataset **Dinomaly** training (`train_large.py`) and large few-shot sweeps 
 
 ---
 
+## PatchCore Bottle Evidence
+
+The CPU evidence script fits PatchCore on normal bottle images, saves and reloads the checkpoint, then inspects one good and one defective bottle:
+
+```powershell
+.\.venv\Scripts\python.exe evidence\patchcore_bottle_evidence.py
+```
+
+### Evidence 1 — Fit and save
+
+- Runtime: Python 3.14.3, PyTorch 2.15.0+cpu, CPU with 4 threads.
+- Fit set: first 20 alphabetically sorted images (`000.png`–`019.png`) from `datasets/MVTec/bottle/train/good`.
+- Calibration holdout: next 5 normal images (`020.png`–`024.png`) from the same training split.
+- Parameters: image size 256, `wide_resnet50_2` ImageNet weights, layer2/layer3 features, 3×3 average pooling, 10% greedy coreset, 9 nearest neighbors, seed 42, threshold 0.50.
+- Output: `results/evidence/PatchCore_bottle_cpu.pt` (6,294,852 bytes; memory bank shape 2,048 × 1,536). The script reloads this checkpoint before testing.
+- Normal holdout calibration p99: `25.428444`.
+
+Run output:
+
+```text
+Runtime: Python 3.14.3, PyTorch 2.15.0+cpu
+Device: cpu; CPU threads: 4
+Fit images: 20 from MVTec bottle/train/good (000.png..019.png)
+Calibration holdout: 5 from bottle/train/good (020.png..024.png)
+Config: image_size=256, coreset_ratio=0.1, num_neighbors=9, seed=42, threshold=0.50
+Running greedy 10% coreset subsampling...
+Calibrating normal score distribution...
+PatchCore memory bank ready.
+Normal holdout calibration p99: 25.428444
+Saved checkpoint: results/evidence/PatchCore_bottle_cpu.pt (6,294,852 bytes)
+Memory bank: (2048, 1536)
+Reloaded checkpoint: results/evidence/PatchCore_bottle_cpu.pt (training images: 20)
+GOOD: raw_score=22.097946, normalized_score=0.220167, decision=PASS, inference_ms=2304.6
+DEFECTIVE: raw_score=47.842445, normalized_score=0.999799, decision=FAIL, inference_ms=507.4
+```
+
+### Evidence 2 — Load and inspect
+
+Raw anomaly score is the maximum of the smoothed anomaly map; normalized score uses the saved normal-image calibration. The decision threshold is 0.50.
+
+| Label | Test file | Raw score | Normalized score | Decision |
+|---|---|---:|---:|---|
+| Good | `datasets/MVTec/bottle/test/good/000.png` | 22.097946 | 0.220167 | PASS |
+| Defective (`broken_large`) | `datasets/MVTec/bottle/test/broken_large/000.png` | 47.842445 | 0.999799 | FAIL |
+
+![Good bottle original beside its PatchCore heatmap](evidence/patchcore_bottle_good.png)
+
+![Defective bottle original beside its PatchCore heatmap](evidence/patchcore_bottle_defective.png)
+
+The full run details are in [`evidence/patchcore_bottle_run.json`](evidence/patchcore_bottle_run.json), and [`evidence/patchcore_bottle_evidence.py`](evidence/patchcore_bottle_evidence.py) reproduces the fit, checkpoint, and inspections. The dataset itself is not included in this repository; provide MVTec AD locally before running the script. The evidence images are modified examples from Bergmann et al.'s [MVTec AD dataset](https://doi.org/10.1007/s11263-020-01400-4), and the checkpoint was fitted on its normal images. These MVTec-derived artifacts are shared for non-commercial use under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/); see the [official dataset portal](https://www.mvtec.com/company/research/datasets/mvtec-ad).
+
+---
+
