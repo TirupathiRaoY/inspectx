@@ -143,8 +143,6 @@ The CPU evidence script fits PatchCore on normal bottle images, saves and reload
 - Normal holdout calibration p99: `25.428444`.
 
 
-```
-
 ### Evidence 2 — Load and inspect
 
 Raw anomaly score is the maximum of the smoothed anomaly map; normalized score uses the saved normal-image calibration. The decision threshold is 0.50.
@@ -154,9 +152,11 @@ Raw anomaly score is the maximum of the smoothed anomaly map; normalized score u
 | Good | `datasets/MVTec/bottle/test/good/000.png` | 22.097946 | 0.220167 | PASS |
 | Defective (`broken_large`) | `datasets/MVTec/bottle/test/broken_large/000.png` | 47.842445 | 0.999799 | FAIL |
 
-![Good bottle original beside its PatchCore heatmap](evidence/patchcore_bottle_good.png)
+![Good bottle original beside its PatchCore heatmap overlay](evidence/patchcore_bottle_good.png)
 
-![Defective bottle original beside its PatchCore heatmap](evidence/patchcore_bottle_defective.png)
+![Defective bottle original beside its PatchCore heatmap overlay](evidence/patchcore_bottle_defective.png)
+
+Each comparison shows the untouched test image beside the app's heatmap overlay, rendered from the reloaded checkpoint using InspectX's standard inference renderer.
 
 The full run details are in [`evidence/patchcore_bottle_run.json`](evidence/patchcore_bottle_run.json), and [`evidence/patchcore_bottle_evidence.py`](evidence/patchcore_bottle_evidence.py) reproduces the fit, checkpoint, and inspections. The dataset itself is not included in this repository; provide MVTec AD locally before running the script. The evidence images are modified examples from Bergmann et al.'s [MVTec AD dataset](https://doi.org/10.1007/s11263-020-01400-4), and the checkpoint was fitted on its normal images. These MVTec-derived artifacts are shared for non-commercial use under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/); see the [official dataset portal](https://www.mvtec.com/company/research/datasets/mvtec-ad).
 

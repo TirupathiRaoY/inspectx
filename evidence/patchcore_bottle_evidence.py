@@ -33,21 +33,17 @@ def _relative(path: Path) -> str:
 
 def _write_comparison(path: Path, result: InspectionResult, title: str, source: Path) -> None:
     original = result.original_rgb
-    heatmap = cv2.applyColorMap(
-        np.clip(result.anomaly_map_norm * 255.0, 0, 255).astype(np.uint8),
-        cv2.COLORMAP_INFERNO,
-    )
-    heatmap = cv2.cvtColor(heatmap, cv2.COLOR_BGR2RGB)
+    heatmap_overlay = result.heatmap_overlay
 
     height, width = original.shape[:2]
     header_height = 92
     canvas = np.zeros((height + header_height, width * 2, 3), dtype=np.uint8)
     canvas[header_height:, :width] = original
-    canvas[header_height:, width:] = heatmap
+    canvas[header_height:, width:] = heatmap_overlay
     cv2.putText(canvas, "Original", (16, 34), cv2.FONT_HERSHEY_SIMPLEX, 0.9, (255, 255, 255), 2)
     cv2.putText(
         canvas,
-        "Calibrated anomaly heatmap",
+        "Heatmap overlay",
         (width + 16, 34),
         cv2.FONT_HERSHEY_SIMPLEX,
         0.9,

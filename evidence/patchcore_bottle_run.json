@@ -51,7 +51,7 @@
       "normalized_score": 0.22016694260014105,
       "threshold": 0.5,
       "decision": "PASS",
-      "inference_ms": 2304.6156000018527,
+      "inference_ms": 1795.331500001339,
       "bounding_boxes": []
     },
     "defective": {
@@ -61,7 +61,7 @@
       "normalized_score": 0.9997988570386884,
       "threshold": 0.5,
       "decision": "FAIL",
-      "inference_ms": 507.37800000206335,
+      "inference_ms": 384.516000001895,
       "bounding_boxes": [
         [
           306,
