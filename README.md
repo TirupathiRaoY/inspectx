@@ -59,6 +59,17 @@ InspectX evaluates on two standard industrial anomaly detection benchmarks. Both
 
 ---
 
+## Research Papers
+
+The following links point to publisher records or author-hosted preprints; paper PDFs are not included in this repository.
+
+1. Bergmann et al. (2021), *The MVTec Anomaly Detection Dataset: A Comprehensive Real-World Dataset for Unsupervised Anomaly Detection*. [Publisher (DOI)](https://doi.org/10.1007/s11263-020-01400-4)
+2. Roth et al. (2022), *Towards Total Recall in Industrial Anomaly Detection* (PatchCore). [Publisher (DOI)](https://doi.org/10.1109/cvpr52688.2022.01392) · [arXiv](https://arxiv.org/abs/2106.08265)
+3. Defard et al. (2020), *PaDiM: a Patch Distribution Modeling Framework for Anomaly Detection and Localization*. [Publisher (DOI)](https://doi.org/10.1007/978-3-030-68799-1_35) · [arXiv](https://arxiv.org/abs/2011.08785)
+4. Zou et al. (2022), *SPot-the-Difference Self-Supervised Pre-training for Anomaly Detection and Segmentation* (VisA). [Publisher (DOI)](https://doi.org/10.1007/978-3-031-20056-4_23) · [arXiv](https://arxiv.org/abs/2207.14315)
+
+---
+
 ## Setup & Run Instructions
 
 ### A. Local Setup (Windows / Linux / macOS)
