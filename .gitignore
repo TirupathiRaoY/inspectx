@@ -1,0 +1,28 @@
+# Virtual environments & caches
+.venv/
+venv/
+cache/
+pip_cache/
+tmp/
+__pycache__/
+*.py[cod]
+.licenses/
+
+# Large datasets (downloaded via prepare_data.py) & local zips
+datasets/
+*.zip
+*.tar
+*.tar.gz
+*.tar.xz
+
+# Third-party reference PDFs & large model weights
+papers/
+*.ckpt
+*.pt
+*.pth
+*.safetensors
+*.bin
+
+# OS / IDE clutter
+.DS_Store
+Thumbs.db

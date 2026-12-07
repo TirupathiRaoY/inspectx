@@ -1,0 +1,57 @@
+# InspectX dataset and experiment settings.
+# Set dataset_root to a writable folder containing MVTec and Visa, or set the
+# per-dataset path entries below to extracted read-only inputs (for example
+# /kaggle/input/mvtec-ad). A null path uses environment-aware defaults.
+environment: auto # auto | kaggle | colab | local
+project_root: .
+dataset_root: null # Uses <project_root>/datasets locally (D:/inspectx/datasets), or Kaggle/Colab defaults
+results_dir: results
+cache_dir: null # Optional HuggingFace/Torch cache dir; auto-uses D:/inspectx/cache if D:/inspectx exists
+
+datasets:
+  mvtec:
+    folder: MVTec
+    path: null # Dataset root with category/train/good and category/test/... folders.
+  visa:
+    folder: Visa
+    path: null # Dataset root with visa_pytorch/ or raw VisA data and split_csv/.
+
+image_size: 256
+seed: 42
+seeds: [42, 123, 2025]
+k_values: [1, 5, 10, 20, 50]
+num_workers: 4
+train_batch_size: 32
+eval_batch_size: 32
+
+large_training:
+  model: auto # auto | dinomaly | efficientad
+  dinomaly_encoder: vit_base_patch14_reg4_dinov2
+  dinomaly_image_size: 448
+  dinomaly_crop_size: 392
+  dinomaly_max_steps: 5000
+  dinomaly_decoder_depth: 8
+  dinomaly_bottleneck_dropout: 0.2
+  use_context_recentering: true
+  efficientad_model_size: small # small | medium
+  efficientad_max_epochs: 70
+  min_vram_gb_for_dinomaly: 8.0
+  gallery_samples_per_category: 2
+
+fewshot:
+  models: [PatchCore, PaDiM, AnomalyDINO]
+  coreset_ratio: 0.1
+  patchcore_neighbors: 9
+  padim_n_features: 550
+  dino_encoder: vit_small_patch14_dinov2
+  dino_neighbors: 1
+  dino_masking: true
+  dino_rotation_augmentation: true
+  dino_coreset_ratio: 1.0 # 1.0 keeps all few-shot foreground patches; <1.0 enables coreset
+  mvtec_categories: [bottle, cable, capsule, carpet, hazelnut, metal_nut, pill, screw]
+  visa_categories: [candle, capsules, cashew, fryum, pcb1, pipe_fryum]
+
+# Environment defaults used when dataset_root is null:
+# local:  <project_root>/datasets
+# Kaggle: /kaggle/working/inspectx/datasets (input data stays read-only)
+# Colab:  /content/inspectx/datasets
