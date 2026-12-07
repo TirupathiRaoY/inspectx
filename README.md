@@ -142,23 +142,7 @@ The CPU evidence script fits PatchCore on normal bottle images, saves and reload
 - Output: `results/evidence/PatchCore_bottle_cpu.pt` (6,294,852 bytes; memory bank shape 2,048 × 1,536). The script reloads this checkpoint before testing.
 - Normal holdout calibration p99: `25.428444`.
 
-Run output:
 
-```text
-Runtime: Python 3.14.3, PyTorch 2.15.0+cpu
-Device: cpu; CPU threads: 4
-Fit images: 20 from MVTec bottle/train/good (000.png..019.png)
-Calibration holdout: 5 from bottle/train/good (020.png..024.png)
-Config: image_size=256, coreset_ratio=0.1, num_neighbors=9, seed=42, threshold=0.50
-Running greedy 10% coreset subsampling...
-Calibrating normal score distribution...
-PatchCore memory bank ready.
-Normal holdout calibration p99: 25.428444
-Saved checkpoint: results/evidence/PatchCore_bottle_cpu.pt (6,294,852 bytes)
-Memory bank: (2048, 1536)
-Reloaded checkpoint: results/evidence/PatchCore_bottle_cpu.pt (training images: 20)
-GOOD: raw_score=22.097946, normalized_score=0.220167, decision=PASS, inference_ms=2304.6
-DEFECTIVE: raw_score=47.842445, normalized_score=0.999799, decision=FAIL, inference_ms=507.4
 ```
 
 ### Evidence 2 — Load and inspect
